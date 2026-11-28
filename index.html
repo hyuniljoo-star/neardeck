@@ -3,40 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CaptureDesk</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="NearDeck은 이미지, 메모, 체크리스트를 정리하고 Google Drive로 Windows PC와 Android 휴대폰 사이에서 동기화하는 개인 보관함입니다.">
+<title>NearDeck — PC와 휴대폰을 잇는 나의 보관함</title>
+<link rel="icon" href="logo.png" type="image/png">
 <style>
-  :root{--ink:#22324a;--sub:#5f6f86;--line:#e1e8f2;--accent:#3d6fd1;--bg:#f4f7fb}
-  *{box-sizing:border-box}body{margin:0;font-family:'Malgun Gothic','Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
-  main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
-  header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-  .logo{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#253e64;color:#fff;font-size:26px}
-  h1{margin:0;font-size:28px}header p{margin:0;color:var(--sub)}
-  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
-  h2{margin:0 0 8px;font-size:17px}ul{margin:0;padding-left:20px}a{color:var(--accent)}
-  footer{margin-top:28px;font-size:13px;color:var(--sub)}
+:root{color-scheme:light dark;--bg:#f4f7fb;--surface:#fff;--ink:#182b43;--sub:#4c6078;--line:#d8e2ee;--accent:#2459b5;--button:#2459b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "Malgun Gothic","Segoe UI",system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:32px 24px 48px}header{display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}header img{width:52px;height:52px;flex:none}.brand{font-size:1.6rem;font-weight:750;text-decoration:none;color:var(--ink)}.platforms{margin-left:auto;color:var(--sub);font-size:.9rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.35;letter-spacing:-.04em;margin:0 0 18px}h2{font-size:1.2rem;margin:0 0 12px}h3{font-size:1rem;margin:18px 0 8px}p{margin:0 0 14px}
+a{color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}code{font-size:.94em;overflow-wrap:anywhere}.date,.note{color:var(--sub)}
+section{scroll-margin-top:20px}section>:last-child{margin-bottom:0}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0}ul,ol{margin:0;padding-left:22px}li+li{margin-top:10px}
+nav,.actions{display:flex;gap:12px 20px;flex-wrap:wrap;margin:22px 0;align-items:center}.download{display:inline-flex;align-items:center;min-height:48px;background:var(--button);color:#fff;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+.hero{padding:10px 0 20px}.hero p{color:var(--sub);max-width:660px}.features{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}.features p{color:var(--sub)}.english{color:var(--sub)}.scope{display:block;margin:6px 0}.summary{border-left:3px solid var(--line);padding-left:18px;margin-top:26px}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;font-size:.94rem;color:var(--sub)}
+@media(max-width:520px){main{padding:22px 18px 36px}header{flex-wrap:wrap;gap:10px}.platforms{width:100%;margin-left:0}.features{grid-template-columns:1fr;gap:22px}.panel{padding:20px 18px}}
+@media(prefers-color-scheme:dark){:root{--bg:#101823;--surface:#192536;--ink:#e7eef8;--sub:#b6c5d9;--line:#34465f;--accent:#a6c5ff;--button:#295fbe}}
 </style>
 </head>
 <body>
 <main>
-  <header><div class="logo">▣</div><div><h1>CaptureDesk</h1><p>Windows용 개인 캡처 보관함 · Personal screenshot drawer for Windows</p></div></header>
-  <section>
-    <h2>무엇을 하는 앱인가요?</h2>
-    <p>화면 가장자리의 책갈피에서 열리는 서랍형 앱입니다. 캡처 이미지와 메모·할 일(To do)을 폴더로 정리하고, 이미지 속 글자를 인식해 검색할 수 있습니다. 모든 자료는 기본적으로 사용자의 PC 안에만 저장됩니다.</p>
-  </section>
-  <section>
-    <h2>PC 간 동기화 (선택 기능)</h2>
-    <ul>
-      <li>사용자가 직접 켤 때만 동작하며, 기본값은 꺼짐입니다.</li>
-      <li>사용자 본인의 Google Drive에 앱 전용 폴더(「CaptureDesk 동기화」)를 만들어, 같은 사용자의 여러 PC 사이에서 캡처와 메모를 맞춥니다.</li>
-      <li>Google Drive 권한은 <b>이 앱이 만든 파일에만</b> 접근하는 범위(drive.file)만 요청합니다. 드라이브의 다른 파일은 볼 수 없습니다.</li>
-      <li>암호화를 켜면 드라이브에는 사용자 PC에서 암호화된 데이터만 저장됩니다.</li>
-    </ul>
-  </section>
-  <section>
-    <h2>개인정보</h2>
-    <p>개발자는 사용자의 자료를 수집하거나 별도 서버로 보내지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</p>
-  </section>
-  <footer>CaptureDesk · <a href="privacy.html">개인정보처리방침 / Privacy Policy</a></footer>
+<header><img src="logo.png" width="52" height="52" alt=""><a class="brand" href="index.html">NearDeck</a><span class="platforms">Windows · Android</span></header>
+<section class="hero" aria-labelledby="intro">
+<h1 id="intro">담아 두고, 정리하고.<br>필요할 때 바로 가까이.</h1>
+<p>캡처 이미지부터 메모와 체크리스트까지, NearDeck에 모아 두세요. PC의 이미지 서랍에서 찾던 자료를 휴대폰에서도 이어서 볼 수 있습니다.</p>
+<div class="actions"><a class="download" href="https://github.com/hyuniljoo-star/neardeck/releases/latest">NearDeck 내려받기</a><a href="privacy.html">개인정보처리방침</a></div>
+</section>
+<div class="features">
+<section aria-labelledby="collect"><h2 id="collect">이미지와 생각을 한곳에</h2><p>이미지 서랍과 클립보드 캡처, 메모와 체크리스트로 필요한 내용을 담으세요. 폴더와 즐겨찾기로 자주 쓰는 자료를 정리할 수 있습니다.</p></section>
+<section aria-labelledby="protect"><h2 id="protect">개인 자료를 내 기기에</h2><p>자료는 기본적으로 기기에 저장됩니다. 앱 잠금과 자료별 보호를 설정하고, 백업 파일을 만들어 따로 보관할 수 있습니다.</p></section>
+</div>
+<section class="panel" aria-labelledby="sync"><h2 id="sync">PC와 휴대폰 사이, Google Drive로 연결</h2>
+<p>동기화를 켜고 같은 Google 계정과 동기화 공간에 연결하면 Windows PC와 Android 휴대폰 사이에서 이미지·메모·체크리스트를 맞춥니다. 자료는 <strong>사용자 본인의 Google Drive</strong>에 있는 앱 폴더에 저장됩니다.</p>
+<p class="note">동기화는 선택 기능입니다. 새 폴더 이름은 「NearDeck 동기화」이며, 동기화 암호화를 설정하면 기기에서 내용을 암호화해 전송합니다. 권한과 암호화 범위는 <a href="privacy.html#google">개인정보처리방침</a>에서 확인할 수 있습니다.</p></section>
+<section class="english summary" lang="en" aria-labelledby="english"><h2 id="english">Your personal drawer, across devices.</h2><p>NearDeck keeps images, notes and checklists organized on Windows and Android. Optional Google Drive sync connects your PC and phone through your own Drive folder. Organize with folders and favorites, protect private items, and keep backups. See our <a href="privacy.html#english">Privacy Policy summary</a>.</p></section>
+<footer><p>NearDeck · <a href="privacy.html">개인정보처리방침</a></p><p>문의: <a href="mailto:bebesup555@gmail.com">bebesup555@gmail.com</a></p></footer>
 </main>
 </body>
 </html>
